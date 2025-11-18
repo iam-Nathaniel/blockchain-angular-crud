@@ -1,0 +1,27 @@
+<!-- src/app/components/todo/todo.component.html -->
+<div class="container">
+  <h2>On-chain Todo</h2>
+
+  <div class="toolbar">
+    <button (click)="connect()" [disabled]="account">Connect Wallet</button>
+    <span *ngIf="account">Connected: {{ account }}</span>
+  </div>
+
+  <div class="create">
+    <input [value]="newTitle" (input)="newTitle = $event.target.value" placeholder="New todo title" />
+    <button (click)="add()">Add</button>
+  </div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="loading">Loading...</div>
+
+  <ul>
+    <li *ngFor="let item of items">
+      <input type="checkbox" [checked]="item.completed" (change)="toggle(item)" />
+      <input [value]="item.title" (input)="item.title = $event.target.value" />
+      <button (click)="save(item)">Save</button>
+      <button (click)="remove(item)">Delete</button>
+      <small>#{{ item.id }}</small>
+    </li>
+  </ul>
+</div>
